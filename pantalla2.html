@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo - Comparar ofertas</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <h1><a href="index.html" aria-label="Volver">←</a> Comparar ofertas</h1>
+    </header>
+
+    <main class="main">
+      <div class="row between">
+        <label for="orden">Ordenar:
+          <select id="orden">
+            <option>Sueldo</option>
+            <option>Cercanía</option>
+          </select>
+        </label>
+        <span class="chip">S/ 4 000 - 6 000</span>
+      </div>
+
+      <!-- Tabla comparativa -->
+      <table>
+        <thead>
+          <tr><th></th><th>Analista Sr</th><th>Jefe de Proyecto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sueldo</td><td>S/ 5 500</td><td>S/ 6 000</td></tr>
+          <tr><td>Modalidad</td><td>Remoto</td><td>Presencial</td></tr>
+          <tr><td>Ubicación</td><td>Lima</td><td>Callao</td></tr>
+          <tr><td>Beneficios</td><td>EPS, bono</td><td>EPS</td></tr>
+          <tr><td>Crecimiento</td><td>Alto</td><td>Medio</td></tr>
+        </tbody>
+      </table>
+
+      <!-- IA: recomendación explicable -->
+      <section class="ia-box" id="recomendacion" aria-label="Recomendación con IA">
+        <span class="ia-tag">IA</span>
+        <p>Recomendada para ti:</p>
+        <h3>Líder de Datos - Empresa C</h3>
+        <div class="row">
+          <button class="btn btn-sm" id="btn-porque">¿Por qué?</button>
+          <button class="btn btn-sm" id="btn-nointeresa">No me interesa</button>
+        </div>
+        <p class="oculto" id="explicacion" role="status">Porque coincide con tu experiencia en datos.</p>
+      </section>
+      <p class="mensaje oculto" id="msg-reco" role="status">Listo, no te mostraremos ofertas similares.</p>
+
+      <!-- Estado de la postulación -->
+      <section class="card" aria-label="Estado de mi postulación">
+        <div class="row between">
+          <h3>Mi postulación (Analista Sr)</h3>
+          <button class="btn btn-sm" id="btn-retirar">Retirar</button>
+        </div>
+        <div class="estado" id="estado">
+          <div class="paso hecho"><span class="punto"></span>Enviada</div>
+          <div class="paso hecho"><span class="punto"></span>En revisión</div>
+          <div class="paso"><span class="punto"></span>Entrevista</div>
+        </div>
+      </section>
+
+      <button class="btn-main" id="btn-rapida">Postulación rápida</button>
+      <p class="mensaje oculto" id="msg-rapida" role="status">Postulación enviada. Usamos tu perfil guardado.</p>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Menú principal">
+      <a href="index.html">Ofertas</a>
+      <a href="pantalla2.html" class="activo">Comparar</a>
+      <a href="pantalla3.html">Sectores</a>
+      <a href="#">Perfil</a>
+    </nav>
+  </div>
+
+  <script>
+    // Explicación de la recomendación
+    document.getElementById('btn-porque').addEventListener('click', () => {
+      document.getElementById('explicacion').classList.toggle('oculto');
+    });
+
+    // Control: rechazar la recomendación
+    document.getElementById('btn-nointeresa').addEventListener('click', () => {
+      document.getElementById('recomendacion').classList.add('oculto');
+      document.getElementById('msg-reco').classList.remove('oculto');
+    });
+
+    // Control y libertad: retirar postulación
+    document.getElementById('btn-retirar').addEventListener('click', (e) => {
+      document.getElementById('estado').innerHTML = '<p>Postulación retirada.</p>';
+      e.target.disabled = true;
+    });
+
+    // Postulación rápida: confirma y se bloquea (evita reenvíos)
+    document.getElementById('btn-rapida').addEventListener('click', (e) => {
+      e.target.disabled = true;
+      e.target.textContent = 'Postulación enviada ✓';
+      document.getElementById('msg-rapida').classList.remove('oculto');
+    });
+  </script>
+</body>
+</html>

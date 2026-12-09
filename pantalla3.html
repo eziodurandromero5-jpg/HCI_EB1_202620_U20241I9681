@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo - Nuevos sectores</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <h1>Nuevos sectores</h1>
+      <button class="btn btn-sm" id="btn-letra" aria-label="Agrandar letra">Aa+</button>
+    </header>
+
+    <main class="main">
+      <!-- IA: sectores compatibles según habilidades -->
+      <section class="ia-box" aria-label="Sectores sugeridos con IA">
+        <span class="ia-tag">IA</span>
+        <p>Según tus habilidades:</p>
+        <div class="row between">
+          <strong id="habilidades">Excel, atención al cliente</strong>
+          <button class="btn btn-sm" id="btn-editar">Editar</button>
+        </div>
+
+        <div class="card sector">
+          <div><h3>Logística</h3><span class="porcentaje">Compatible: 80%</span></div>
+          <div class="row">
+            <button class="btn btn-sm ver-ruta" data-sector="Logística">Ver ruta</button>
+            <button class="btn btn-sm descartar">Descartar</button>
+          </div>
+        </div>
+        <div class="card sector">
+          <div><h3>Ventas</h3><span class="porcentaje">Compatible: 65%</span></div>
+          <div class="row">
+            <button class="btn btn-sm ver-ruta" data-sector="Ventas">Ver ruta</button>
+            <button class="btn btn-sm descartar">Descartar</button>
+          </div>
+        </div>
+        <div class="card sector">
+          <div><h3>Banca</h3><span class="porcentaje">Compatible: 50%</span></div>
+          <div class="row">
+            <button class="btn btn-sm ver-ruta" data-sector="Banca">Ver ruta</button>
+            <button class="btn btn-sm descartar">Descartar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ruta de aprendizaje -->
+      <h2 id="titulo-ruta">Mi ruta: Logística</h2>
+      <section class="card">
+        <h3>Te falta aprender:</h3>
+        <ul class="req">
+          <li><span class="ok">✓</span> Excel avanzado</li>
+          <li>○ SQL básico <button class="ayuda" id="btn-ayuda" aria-label="¿Qué es SQL?">?</button></li>
+          <li>○ Power BI</li>
+        </ul>
+        <p class="mensaje oculto" id="msg-ayuda" role="status">SQL: lenguaje para consultar datos.</p>
+        <p><strong>Avance 1/3 · aprox. 2 meses</strong></p>
+        <div class="progreso" aria-label="Avance 1 de 3 cursos"><div></div></div>
+      </section>
+
+      <button class="btn-main" id="btn-continuar">Continuar ruta</button>
+      <p class="mensaje oculto" id="msg-continuar" role="status">Abriendo el curso: SQL básico.</p>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Menú principal">
+      <a href="index.html">Ofertas</a>
+      <a href="pantalla2.html">Comparar</a>
+      <a href="pantalla3.html" class="activo">Sectores</a>
+      <a href="#">Perfil</a>
+    </nav>
+  </div>
+
+  <script>
+    // Considera la situación: agrandar letra
+    document.getElementById('btn-letra').addEventListener('click', () => {
+      document.body.classList.toggle('letra-grande');
+    });
+
+    // Control: editar habilidades que usa la IA
+    document.getElementById('btn-editar').addEventListener('click', () => {
+      const nuevas = prompt('Escribe tus habilidades separadas por comas:', document.getElementById('habilidades').textContent);
+      if (nuevas) document.getElementById('habilidades').textContent = nuevas;
+    });
+
+    // Control: descartar un sector
+    document.querySelectorAll('.descartar').forEach(btn => {
+      btn.addEventListener('click', () => btn.closest('.sector').remove());
+    });
+
+    // Elegir sector (autonomía)
+    document.querySelectorAll('.ver-ruta').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('titulo-ruta').textContent = 'Mi ruta: ' + btn.dataset.sector;
+      });
+    });
+
+    // Término explicado en palabras simples
+    document.getElementById('btn-ayuda').addEventListener('click', () => {
+      document.getElementById('msg-ayuda').classList.toggle('oculto');
+    });
+
+    document.getElementById('btn-continuar').addEventListener('click', () => {
+      document.getElementById('msg-continuar').classList.remove('oculto');
+    });
+  </script>
+</body>
+</html>

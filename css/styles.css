@@ -1,0 +1,206 @@
+/* Conecta Empleo - Regla 60-30-10
+   60% blanco (#FFFFFF) | 30% azul (#1E4E8C) | 10% naranja (#F57C00) */
+:root {
+  --blanco: #FFFFFF;
+  --azul: #1E4E8C;
+  --naranja: #F57C00;
+  --gris: #F2F4F7;
+  --texto: #1F2937;
+  --verde: #2E7D32;
+  --rojo: #C62828;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  color: var(--texto);
+  background: #DDE3EA;
+}
+
+body.letra-grande { font-size: 19px; }
+
+/* Contenedor tipo celular */
+.app {
+  max-width: 420px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--blanco);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra superior (azul 30%) */
+.top-bar {
+  background: var(--azul);
+  color: var(--blanco);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.top-bar h1 { font-size: 1.3em; }
+.top-bar a { color: var(--blanco); text-decoration: none; }
+
+.main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+h2 { font-size: 1.4em; }
+h3 { font-size: 1.1em; }
+
+/* Cajas y tarjetas */
+.card {
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Caja de IA */
+.ia-box {
+  border: 2px dashed var(--azul);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--gris);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ia-tag {
+  align-self: flex-start;
+  background: var(--azul);
+  color: var(--blanco);
+  font-size: 0.8em;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* Botones */
+button { font-family: inherit; font-size: 1em; cursor: pointer; }
+
+.btn {
+  border: 2px solid var(--azul);
+  background: var(--blanco);
+  color: var(--azul);
+  border-radius: 24px;
+  padding: 8px 16px;
+  font-weight: bold;
+}
+.btn-sm { padding: 5px 12px; font-size: 0.85em; }
+
+/* Botón principal (naranja 10%) */
+.btn-main {
+  background: var(--naranja);
+  color: var(--blanco);
+  border: none;
+  border-radius: 28px;
+  padding: 14px;
+  font-size: 1.1em;
+  font-weight: bold;
+  width: 100%;
+}
+.btn-main:disabled { background: #9CA3AF; cursor: not-allowed; }
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 3px;
+}
+
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.between { justify-content: space-between; }
+
+/* Buscador y chips */
+.search { display: flex; gap: 8px; }
+.search input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #94A3B8;
+  border-radius: 8px;
+  font-size: 1em;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  background: var(--blanco);
+  border: 1px solid var(--azul);
+  color: var(--azul);
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 0.85em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chip button { border: none; background: none; color: var(--azul); font-weight: bold; }
+
+/* Requisitos */
+.req { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.ok { color: var(--verde); font-weight: bold; }
+.no { color: var(--rojo); font-weight: bold; }
+
+/* Mensajes de estado */
+.mensaje {
+  background: #E8F0FB;
+  border-left: 4px solid var(--azul);
+  padding: 10px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.oculto { display: none !important; }
+
+/* Tabla comparativa */
+table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+th, td { border: 1px solid #CBD5E1; padding: 8px; text-align: center; }
+th { background: var(--gris); }
+td:first-child { font-weight: bold; text-align: left; }
+
+/* Barra de estado de postulación */
+.estado { display: flex; justify-content: space-between; position: relative; margin: 8px 0; }
+.estado::before {
+  content: "";
+  position: absolute;
+  top: 9px; left: 12%; right: 12%;
+  height: 3px;
+  background: #CBD5E1;
+}
+.paso { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.85em; z-index: 1; width: 33%; }
+.punto { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--azul); background: var(--blanco); }
+.paso.hecho .punto { background: var(--azul); }
+
+/* Sectores */
+.card.sector { flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; }
+.porcentaje { color: var(--azul); font-weight: bold; }
+
+/* Barra de progreso */
+.progreso { height: 12px; background: #E5E7EB; border-radius: 6px; overflow: hidden; }
+.progreso div { height: 100%; width: 33%; background: var(--azul); }
+
+.ayuda { border: 1px solid var(--azul); background: var(--blanco); color: var(--azul); border-radius: 50%; width: 26px; height: 26px; font-weight: bold; }
+
+/* Menú inferior (azul 30%) */
+.bottom-nav {
+  background: var(--azul);
+  display: flex;
+  position: sticky;
+  bottom: 0;
+}
+.bottom-nav a {
+  flex: 1;
+  text-align: center;
+  color: var(--blanco);
+  text-decoration: none;
+  padding: 14px 4px;
+  font-size: 0.9em;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+.bottom-nav a:last-child { border-right: none; }
+.bottom-nav a.activo { font-weight: bold; background: rgba(255, 255, 255, 0.15); }
+
+/* Responsive: en pantallas grandes el contenido se ve más amplio */
+@media (min-width: 768px) {
+  .app { max-width: 480px; margin-top: 20px; min-height: auto; border-radius: 16px; overflow: hidden; }
+}

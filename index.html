@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo - Estudiantes</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <h1>Conecta Empleo</h1>
+    </header>
+
+    <main class="main">
+      <h2>Hola, Ana</h2>
+
+      <!-- IA: asistente de búsqueda que arma los filtros -->
+      <section class="ia-box" aria-label="Asistente de búsqueda con IA">
+        <span class="ia-tag">IA</span>
+        <label for="busqueda"><strong>¿Qué buscas?</strong></label>
+        <div class="search">
+          <input type="text" id="busqueda" placeholder="Ej. prácticas de datos, remoto">
+          <button class="btn" id="btn-buscar">Buscar</button>
+        </div>
+        <div class="chips" id="chips">
+          <span class="chip">Datos <button aria-label="Quitar filtro Datos">✕</button></span>
+          <span class="chip">Remoto <button aria-label="Quitar filtro Remoto">✕</button></span>
+          <span class="chip">Lima <button aria-label="Quitar filtro Lima">✕</button></span>
+          <button class="chip" id="btn-mas">+ filtros</button>
+        </div>
+      </section>
+
+      <!-- Tarjeta de oferta con requisitos visibles -->
+      <article class="card">
+        <h3>Practicante de Datos</h3>
+        <p>Empresa ABC · Remoto · S/ 1 200</p>
+        <p><strong>Requisitos indispensables:</strong></p>
+        <ul class="req">
+          <li><span class="ok">✓</span> Estudiante de 6to ciclo</li>
+          <li><span class="ok">✓</span> Excel intermedio</li>
+          <li><span class="no">✗</span> Inglés avanzado</li>
+        </ul>
+        <p><strong>Cierra en 3 días</strong></p>
+        <div class="row between">
+          <button class="btn" id="btn-guardar">♡ Guardar</button>
+          <button class="btn-main" style="width:auto; padding:12px 28px;" id="btn-postular">Postular</button>
+        </div>
+      </article>
+
+      <!-- Mensaje de estado (visibilidad del estado + deshacer) -->
+      <div class="mensaje oculto" id="msg-guardado" role="status">
+        <span id="msg-texto">Guardado: te avisamos 2 días antes</span>
+        <button class="btn btn-sm" id="btn-deshacer">Deshacer</button>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Menú principal">
+      <a href="index.html" class="activo">Ofertas</a>
+      <a href="pantalla2.html">Comparar</a>
+      <a href="pantalla3.html">Sectores</a>
+      <a href="#">Perfil</a>
+    </nav>
+  </div>
+
+  <script>
+    const chips = document.getElementById('chips');
+    const btnMas = document.getElementById('btn-mas');
+    const input = document.getElementById('busqueda');
+
+    function agregarChip(texto) {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.innerHTML = texto + ' <button aria-label="Quitar filtro ' + texto + '">✕</button>';
+      chips.insertBefore(chip, btnMas);
+    }
+
+    // La IA "entiende" lo que escribes y lo convierte en filtros
+    document.getElementById('btn-buscar').addEventListener('click', () => {
+      const texto = input.value.trim();
+      if (texto === '') return;
+      texto.split(',').forEach(p => { if (p.trim()) agregarChip(p.trim()); });
+      input.value = '';
+    });
+
+    btnMas.addEventListener('click', () => agregarChip('Medio tiempo'));
+
+    // Control del usuario: quitar cualquier filtro con ✕
+    chips.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON' && e.target.textContent === '✕') {
+        e.target.parentElement.remove();
+      }
+    });
+
+    // Guardar y deshacer
+    const msg = document.getElementById('msg-guardado');
+    const btnGuardar = document.getElementById('btn-guardar');
+    btnGuardar.addEventListener('click', () => {
+      document.getElementById('msg-texto').textContent = 'Guardado: te avisamos 2 días antes';
+      document.getElementById('btn-deshacer').classList.remove('oculto');
+      msg.classList.remove('oculto');
+      btnGuardar.textContent = '♥ Guardado';
+    });
+    document.getElementById('btn-deshacer').addEventListener('click', () => {
+      msg.classList.add('oculto');
+      btnGuardar.textContent = '♡ Guardar';
+    });
+
+    document.getElementById('btn-postular').addEventListener('click', () => {
+      document.getElementById('msg-texto').textContent = 'Postulación enviada correctamente';
+      document.getElementById('btn-deshacer').classList.add('oculto');
+      msg.classList.remove('oculto');
+    });
+  </script>
+</body>
+</html>
